@@ -1,6 +1,6 @@
 extends Node2D
 
-var gameManager
+@onready var gameManager: GameManager = get_tree().get_first_node_in_group("GameManager")
 
 @export var escenaArea: PackedScene
 
@@ -15,7 +15,7 @@ func SpawnLoop():
 		if gameManager != null and !gameManager.eventoBossActivo:
 			SpawnearArea()
 		
-		await get_tree().create_timer(randf_range(gameManager.tiempoAreaMin, gameManager.tiempoAreaMax)).timeout
+		await get_tree().create_timer(randf_range(gameManager.nivelActivo.tiempoAreaMin, gameManager.nivelActivo.tiempoAreaMax)).timeout
 
 func SpawnearArea():
 	if escenaArea == null:
@@ -27,7 +27,6 @@ func SpawnearArea():
 	var tamVentana = get_viewport_rect().size
 	
 	# Posición centrada en X.
-	
 	var spawnX = tamVentana.x / 2
 	var spawnY = -50
 	

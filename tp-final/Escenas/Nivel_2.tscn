@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://u8fjywukuxg"]
+
+[ext_resource type="Script" uid="uid://balqga4208ftd" path="res://Scripts/Nivel_2.gd" id="1_5bpfg"]
+
+[node name="Nivel2" type="Node"]
+script = ExtResource("1_5bpfg")

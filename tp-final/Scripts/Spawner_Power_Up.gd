@@ -1,7 +1,8 @@
 extends Node2D
 
 @export var escenaPowerUp: PackedScene
-var gameManager
+
+@onready var gameManager: GameManager = get_tree().get_first_node_in_group("GameManager")
 
 # Variables relacionadas a la generación de los PowerUp.
 @export var tiempoEntreIntentos: float = 0.0
@@ -21,7 +22,7 @@ func IntentarGenerarPowerUp():
 	if get_tree().get_nodes_in_group("PowerUp").size() > 0:
 		return
 
-	if randf() < gameManager.probPowerUpActual:
+	if randf() < gameManager.nivelActivo.probPowerUpActual:
 			var anchoVentana = get_viewport_rect().size.x
 			var margen = 20
 			

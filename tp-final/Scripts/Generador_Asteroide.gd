@@ -1,6 +1,6 @@
 extends Node2D
 
-var gameManager
+@onready var gameManager: GameManager = get_tree().get_first_node_in_group("GameManager")
 
 @export var escenaAsteroide: PackedScene
 
@@ -15,13 +15,13 @@ func _ready():
 func SpawnLoop():
 	while true:
 		
-		if gameManager.generarAsteroide and !gameManager.eventoBossActivo: 
+		if gameManager.nivelActivo.generarAsteroide and !gameManager.eventoBossActivo: 
 			SpawnearAsteroide()
 		
 		await get_tree().create_timer(
 			randf_range(
-				gameManager.tiempoAsteroideMin,
-				gameManager.tiempoAsteroideMax
+				gameManager.nivelActivo.tiempoAsteroideMin,
+				gameManager.nivelActivo.tiempoAsteroideMax
 			)
 		).timeout
 		

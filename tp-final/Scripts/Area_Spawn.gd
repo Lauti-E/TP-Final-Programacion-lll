@@ -1,6 +1,6 @@
 extends Area2D
 
-var gameManager
+@onready var gameManager: GameManager = get_tree().get_first_node_in_group("GameManager")
 
 # Variables generales del área de spawn.
 @export var velocidad: float = 0.0
@@ -48,7 +48,7 @@ func GenerarEnemigos():
 	for i in cantCarriles:
 		carrilesDisponibles.append(i)
 	
-	var generarDisparador = randi_range(1, 100) <= gameManager.probDisparadorActual
+	var generarDisparador = randi_range(1, 100) <= gameManager.nivelActivo.probDisparadorActual
 	var indiceDisparador = randi() % cantEnemigos
 	
 	for i in cantEnemigos:
