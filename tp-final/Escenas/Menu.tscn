@@ -1,0 +1,76 @@
+[gd_scene load_steps=4 format=3 uid="uid://yi8qdirfamts"]
+
+[ext_resource type="Texture2D" uid="uid://cfpfhhjw3e1sw" path="res://Sprites/Fondo Galaxia/Fondo Menu.jpg" id="1_xe2ru"]
+[ext_resource type="Script" uid="uid://d3ptagi03u61g" path="res://Scripts/Menu.gd" id="1_xhjix"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xhjix"]
+bg_color = Color(0, 0, 0, 0.67058825)
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xhjix")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2159017, 0.21590173, 0.2159017, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xe2ru")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -60.0
+offset_right = 50.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Jugar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_xhjix")
+text = "JUGAR"
+
+[node name="Controles" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_xhjix")
+text = "CONTROLES
+"
+
+[node name="Salir" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_xhjix")
+text = "SALIR"
+
+[connection signal="pressed" from="VBoxContainer/Jugar" to="." method="Jugar"]
+[connection signal="pressed" from="VBoxContainer/Controles" to="." method="Controles"]
+[connection signal="pressed" from="VBoxContainer/Salir" to="." method="Salir"]

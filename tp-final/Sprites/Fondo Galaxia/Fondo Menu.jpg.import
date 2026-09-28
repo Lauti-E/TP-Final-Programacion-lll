@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwarhekx7h2iq"
-path="res://.godot/imported/c83c26872eb8ab518d24c9359e8de526.jpg-9de774a7dcf7302977c3537568eb7f78.ctex"
+uid="uid://cfpfhhjw3e1sw"
+path="res://.godot/imported/Fondo Menu.jpg-da2b5995e096170182481fe8fb20b5d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Fondo Galaxia/c83c26872eb8ab518d24c9359e8de526.jpg"
-dest_files=["res://.godot/imported/c83c26872eb8ab518d24c9359e8de526.jpg-9de774a7dcf7302977c3537568eb7f78.ctex"]
+source_file="res://Sprites/Fondo Galaxia/Fondo Menu.jpg"
+dest_files=["res://.godot/imported/Fondo Menu.jpg-da2b5995e096170182481fe8fb20b5d0.ctex"]
 
 [params]
 
