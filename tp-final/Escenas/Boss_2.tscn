@@ -17,7 +17,7 @@ velEmbestida = 100.0
 velocidadProyectil = 150.0
 danioProyectil = 30.0
 escenaExplosion = ExtResource("2_elg4m")
-vidaMax = 10
+vidaMax = 1000
 velEntrada = 10.0
 posCombateY = 50.0
 danColision = 30
@@ -27,6 +27,7 @@ fuerzaEmpuje = 60.0
 scale = Vector2(0.4, 0.4)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+visible = false
 polygon = PackedVector2Array(0, 13, 22, -10, -22, -10)
 
 [node name="PuntoDisparoIzq" type="Marker2D" parent="."]
@@ -47,6 +48,7 @@ one_shot = true
 [node name="AreaDeteccion" type="Area2D" parent="."]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AreaDeteccion"]
+visible = false
 polygon = PackedVector2Array(0, 14, 24, -11, -24, -11)
 
 [connection signal="timeout" from="Timer Disparo" to="." method="_on_timer_disparo_timeout"]

@@ -40,7 +40,7 @@ func _physics_process(_delta):
 		# Durante la embestida, avanza hacia abajo hasta alcanzar el punto definido.
 		if embistiendo:
 			velocity.x = 0
-			if global_position.y >= 200:
+			if global_position.y >= 210:
 				# Finaliza la embestida y empieza el regreso.
 				embistiendo = false
 				regresando = true

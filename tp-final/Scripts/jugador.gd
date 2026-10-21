@@ -35,6 +35,9 @@ var energiaActual: int = 0
 @export var cadenciaDisparo: float = 0.0
 var cadenciaBase: float
 
+@export var danioBase: int
+var danioActual: int
+
 @export var escenaProyectilOnda: PackedScene
 
 # Variables para la sombra del dash.
@@ -77,6 +80,7 @@ func _ready():
 	barraEnergia.value = energiaActual
 
 	cadenciaBase = cadenciaDisparo
+	danioActual = danioBase
 
 func _process(delta):
 	# Si el jugador está aturdido, no realiza acciones.
@@ -164,13 +168,13 @@ func _physics_process(_delta):
 		barraVida.self_modulate = Color(1, 1, 1, 1)
 		barraEnergia.self_modulate = Color(1, 1, 1, 1)
 
-
 func Disparar():
 	# Comprueba si puede disparar y si puede, generar el proyectil.
 	puedeDisparar = false
 	
 	var proyectil = escenaProyectil.instantiate()
 	
+	proyectil.danio = danioActual
 	proyectil.global_position = $"Punto Proyectil".global_position
 	
 	get_tree().current_scene.add_child(proyectil)
@@ -380,10 +384,19 @@ func RecibirPowerUp(tipo, duracion):
 			cadenciaDisparo *= 0.7
 			duracionPowerUp = duracion
 			tiempoRestante = duracion
+			
 			await get_tree().create_timer(duracion).timeout
 
 			# Restaurar la cadencia original.
 			cadenciaDisparo = cadenciaBase
+		Power_Up.TipoPowerUp.AumentoDanio:
+			danioActual = danioBase * 2
+			duracionPowerUp = duracion
+			tiempoRestante = duracion
+			
+			await get_tree().create_timer(duracion).timeout
+			
+			danioActual = danioBase
 
 func RecuperarVida(cantidad: int):
 	# Recuperar vida sin superar la vida máxima.
