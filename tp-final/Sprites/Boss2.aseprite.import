@@ -1,0 +1,25 @@
+[remap]
+
+importer="Aseprite AnimatedSprite2D Import"
+type="PackedScene"
+uid="uid://urr32k5sqkmy"
+path="res://.godot/imported/Boss2.aseprite-2d463b7a1a868923fa66a11760746283.scn"
+
+[deps]
+
+source_file="res://Sprites/Boss2.aseprite"
+dest_files=["res://.godot/imported/Boss2.aseprite-2d463b7a1a868923fa66a11760746283.scn"]
+
+[params]
+
+spritesheet/layout=0
+spritesheet/fixed_rows_count=1
+spritesheet/fixed_columns_count=1
+spritesheet/border_type=0
+spritesheet/trim=false
+spritesheet/ignore_empty=false
+spritesheet/merge_duplicates=false
+animation/default/name="default"
+animation/default/direction=0
+animation/default/repeat_count=0
+animation/autoplay=""

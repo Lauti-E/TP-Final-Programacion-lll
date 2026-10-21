@@ -1,13 +1,11 @@
-[gd_scene load_steps=21 format=3 uid="uid://bn5gunuqsymqu"]
+[gd_scene load_steps=19 format=3 uid="uid://bn5gunuqsymqu"]
 
 [ext_resource type="Script" uid="uid://bolwnad1tbomg" path="res://Scripts/GameManager.gd" id="1_dawtg"]
 [ext_resource type="PackedScene" uid="uid://dwk65262ev8fu" path="res://Escenas/Boss_1.tscn" id="2_rl3b6"]
 [ext_resource type="PackedScene" uid="uid://bgm14y4lrexo" path="res://Escenas/Nivel_1.tscn" id="2_uqrhm"]
 [ext_resource type="PackedScene" uid="uid://u8fjywukuxg" path="res://Escenas/Nivel_2.tscn" id="3_ipq14"]
 [ext_resource type="PackedScene" uid="uid://csv6vgf1urjai" path="res://Escenas/Jugador.tscn" id="3_rl3b6"]
-[ext_resource type="Texture2D" uid="uid://ce5uovpqq20m4" path="res://Sprites/Fondo Galaxia/Fondo.png" id="4_jaav8"]
-[ext_resource type="Texture2D" uid="uid://jbbxqcbwekeq" path="res://Sprites/Fondo Galaxia/Estrellas Lejanas.png" id="5_a5oj8"]
-[ext_resource type="Texture2D" uid="uid://dwn52dpsqc0dn" path="res://Sprites/Fondo Galaxia/Estrellas Cercanas.png" id="6_f0027"]
+[ext_resource type="PackedScene" uid="uid://cj15hyj0c48pm" path="res://Escenas/Boss2.tscn" id="4_ib86i"]
 [ext_resource type="Script" uid="uid://b8g1xl67ahks2" path="res://Scripts/Spawner_Areas.gd" id="7_ib86i"]
 [ext_resource type="Script" uid="uid://cpywde15jwbpo" path="res://Scripts/Spawner_Power_Up.gd" id="8_a5oj8"]
 [ext_resource type="PackedScene" uid="uid://criq436o12240" path="res://Escenas/Area_Spawn.tscn" id="8_am5uq"]
@@ -57,12 +55,13 @@ corner_radius_bottom_left = 5
 [node name="Game" type="Node2D"]
 
 [node name="GameManager" type="Node2D" parent="."]
+position = Vector2(1, -1)
 script = ExtResource("1_dawtg")
 escenaNivel2 = ExtResource("3_ipq14")
 velNivel = 50.0
-nivelActual = 1
-distancia = 9500.0
-escenaBoss1 = ExtResource("2_rl3b6")
+nivelActual = 2
+distancia = 10000.0
+escenaBoss = Array[PackedScene]([ExtResource("2_rl3b6"), ExtResource("4_ib86i")])
 
 [node name="NivelActual" type="Node" parent="."]
 
@@ -92,6 +91,7 @@ escenaArea = ExtResource("8_am5uq")
 [node name="Jugador" parent="." instance=ExtResource("3_rl3b6")]
 position = Vector2(80, 166.00002)
 scale = Vector2(0.15, 0.15)
+vidaMax = 200
 velDash = 200.0
 
 [node name="UI" type="CanvasLayer" parent="."]
@@ -199,38 +199,6 @@ color = Color(0, 0, 0, 1)
 
 [node name="CanvasPausa" parent="." instance=ExtResource("11_rl3b6")]
 visible = false
-
-[node name="FondoParallax" type="ParallaxBackground" parent="."]
-
-[node name="EspacioLayer" type="ParallaxLayer" parent="FondoParallax"]
-unique_name_in_owner = true
-motion_mirroring = Vector2(0, 240)
-
-[node name="Fondo" type="TextureRect" parent="FondoParallax/EspacioLayer"]
-offset_right = 160.0
-offset_bottom = 240.0
-texture = ExtResource("4_jaav8")
-stretch_mode = 1
-
-[node name="EstrellasLejanasLayer" type="ParallaxLayer" parent="FondoParallax"]
-unique_name_in_owner = true
-motion_mirroring = Vector2(0, 240)
-
-[node name="EstrellasLejanas" type="TextureRect" parent="FondoParallax/EstrellasLejanasLayer"]
-offset_right = 160.0
-offset_bottom = 240.0
-texture = ExtResource("5_a5oj8")
-stretch_mode = 1
-
-[node name="EstrellasCercanasLayer" type="ParallaxLayer" parent="FondoParallax"]
-unique_name_in_owner = true
-motion_mirroring = Vector2(0, 240)
-
-[node name="EstrellasCercanas" type="TextureRect" parent="FondoParallax/EstrellasCercanasLayer"]
-offset_right = 160.0
-offset_bottom = 240.0
-texture = ExtResource("6_f0027")
-stretch_mode = 1
 
 [connection signal="pressed" from="UI/PantallaFinal/BotonReintentar" to="GameManager" method="Reintentar"]
 [connection signal="pressed" from="UI/PantallaFinal/BotonSigLvl" to="GameManager" method="SiguienteNivel"]

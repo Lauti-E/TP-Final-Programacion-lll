@@ -1,25 +1,10 @@
-extends CharacterBody2D
+extends Boss
 
 # Referencia a las escenas.
-@export var escenaExplosion: PackedScene
 @export var escenaProyectil: PackedScene
 
-# Referencia al jugador.
-var jugador: Node2D
-
-# Llamada a la barra de vida.
-@onready var barraBoss = $"../UI/BarraBoss"
-
-# Variables para la vida del boss.
-@export var vidaMax: int = 0
-var vidaActual: int
-
 # Variables para la velocidad del boss.
-@export var velEntrada: float = 0.0
 @export var velLateral: float = 0.0
-
-# Posición en combate después de la presentación.
-@export var posCombateY: float = 0.0
 
 # Variables relacionadas a los poderes/habilidades y disparos del boss.
 @export var tiempoDisparos: float = 0.0
@@ -28,7 +13,6 @@ var vidaActual: int
 @export var danioProyectil: int = 0
 
 # Variables relacionadas con la Fase 2 del boss.
-var fase2: bool = false
 @export var multiVel: float = 0.0
 @export var multiProy: float = 0.0
 @export var multiCad: float = 0.0
@@ -36,43 +20,24 @@ var fase2: bool = false
 var ataques = []
 
 # Variables generales.
-var entrando: bool = true
 var dir: int = 1
-@export var danColision: int = 0
-@export var fuerzaEmpuje: float = 0.0
 
 # Variables para el cambio repentino de dirección.
 @export_range(0, 100) var probCambioDir := 40
 var cambio := false
 
 func _ready():
-	$Boss1.play("idle")
-
-	add_to_group("Enemigo")
-
-	# Asignar las variables de vida.
-	vidaActual = vidaMax
-	barraBoss.max_value = vidaMax
-	barraBoss.value = vidaActual
-
-	jugador = get_tree().get_first_node_in_group("Player")
-
+	super() # Ejecuta el ready del padre.
+	$Boss1.play("idle") # Ejecuta la animación idle.
+	
+	# Se agregan habilidades y disparos al array.
 	ataques.append(Callable(self, "Disparar"))
 	ataques.append(Callable(self, "Rafaga"))
 
-
 func _physics_process(_delta):
-	if entrando:
-		velocity = Vector2(0, velEntrada)
-
-		if global_position.y >= posCombateY:
-			velocity = Vector2.ZERO
-
-			entrando = false
-			barraBoss.visible = true
-
-			$"Timer Disparo".start()
-	else:
+	super(_delta) # Ejecuta el physics_process del padre.
+	
+	if !entrando:
 		# Movimiento lateral.
 		velocity.x = velLateral * dir
 		velocity.y = 0
@@ -96,7 +61,9 @@ func _physics_process(_delta):
 
 			if abs(global_position.x - centro) > 40:
 				cambio = false
-	move_and_slide()
+
+func InicioCombate():
+	$"Timer Disparo".start()
 
 func RecibirDanio(cantidad: int, daEnergia: bool = false):
 	if entrando:
@@ -127,9 +94,11 @@ func Morir(_daEnergia: bool = false):
 	
 	queue_free()
 
+# Llama a la función para mostrar cuando se recibe el golpe.
 func HitFlash():
 	FlashLoop()
 
+# Hace que el sprite brille para demostrar que recibió daño.
 func FlashLoop():
 	$Boss1.modulate = Color(2,2,2)
 	
@@ -137,16 +106,22 @@ func FlashLoop():
 	
 	$Boss1.modulate = Color(1,1,1)
 
+# Dispara un proyectil.
 func Disparar():
+	# Crea una instancia de la escena del proyectil.
 	var proyectil = escenaProyectil.instantiate()
-
+	
+	# Configurar la velocidad y daño del proyectil.
 	proyectil.velProyectil = velocidadProyectil
 	proyectil.danio = danioProyectil
-
+	
+	# Agrega el proyectil a la escena actual.
 	get_tree().current_scene.add_child(proyectil)
-
+	
+	# Coloca el proyectil en el punto de disparo asignado.
 	proyectil.global_position = $"Punto Disparo".global_position
-
+	
+	# Si el jugador existe, disparar el proyectil a su posición.
 	if jugador != null:
 		proyectil.ApuntarA(jugador.global_position)
 
@@ -156,13 +131,14 @@ func Rafaga():
 		if i != cantidadDisparos - 1:
 			await get_tree().create_timer(tiempoDisparos).timeout
 
+# Selecciona aleatoriamente una de las habilidades del array.
 func ElegirAtaque():
-	var indice = randi_range(0, ataques.size() - 1)
-
-	ataques[indice].call()
-
 	if ataques.is_empty():
 		return
+	
+	var indice = randi_range(0, ataques.size() - 1)
+	
+	ataques[indice].call()
 
 func _on_timer_disparo_timeout():
 	ElegirAtaque()
@@ -172,6 +148,7 @@ func _on_area_deteccion_body_entered(body):
 		var direccion = (body.global_position - global_position).normalized()
 		
 		body.Empujar(direccion, fuerzaEmpuje)
+		body.RecibirDan(danColision)
 
 func Fase2():
 	fase2 = true
@@ -180,4 +157,3 @@ func Fase2():
 	velocidadProyectil *= multiProy
 
 	$"Timer Disparo".wait_time *= multiCad
-	

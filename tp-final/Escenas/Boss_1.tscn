@@ -9,12 +9,8 @@
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_lhpyk")
-escenaExplosion = ExtResource("2_q1w2f")
 escenaProyectil = ExtResource("3_q1w2f")
-vidaMax = 10
-velEntrada = 10.0
 velLateral = 20.0
-posCombateY = 50.0
 tiempoDisparos = 0.2
 cantidadDisparos = 3
 velocidadProyectil = 150.0
@@ -22,8 +18,12 @@ danioProyectil = 30
 multiVel = 3.5
 multiProy = 1.5
 multiCad = 1.0
+escenaExplosion = ExtResource("2_q1w2f")
+vidaMax = 500
+velEntrada = 10.0
+posCombateY = 50.0
 danColision = 20
-fuerzaEmpuje = 80.0
+fuerzaEmpuje = 60.0
 
 [node name="Boss1" parent="." instance=ExtResource("2_lvdsw")]
 scale = Vector2(0.3, 0.3)

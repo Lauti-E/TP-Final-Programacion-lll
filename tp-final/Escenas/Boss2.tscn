@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3 uid="uid://cj15hyj0c48pm"]
+
+[ext_resource type="PackedScene" uid="uid://urr32k5sqkmy" path="res://Sprites/Boss2.aseprite" id="1_eaxr5"]
+[ext_resource type="Script" uid="uid://d3mow7wm0gc58" path="res://Scripts/Boss_2.gd" id="1_wfsut"]
+[ext_resource type="PackedScene" uid="uid://bm8vrewbclrtv" path="res://Escenas/Animacion_Explosion.tscn" id="2_elg4m"]
+[ext_resource type="PackedScene" uid="uid://bs1rgflygtucn" path="res://Escenas/Proyectil_Enemigo.tscn" id="2_mek7x"]
+[ext_resource type="Texture2D" uid="uid://c4be1ycxswjqq" path="res://Sprites/Proyectilenemigo2.png" id="3_mdta7"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_wfsut")
+escenaProyectil = ExtResource("2_mek7x")
+texturaProyectil = ExtResource("3_mdta7")
+velLateral = 50.0
+velEmbestida = 100.0
+velocidadProyectil = 150.0
+danioProyectil = 30.0
+escenaExplosion = ExtResource("2_elg4m")
+vidaMax = 10
+velEntrada = 10.0
+posCombateY = 50.0
+danColision = 30
+fuerzaEmpuje = 60.0
+
+[node name="Boss2" parent="." instance=ExtResource("1_eaxr5")]
+scale = Vector2(0.4, 0.4)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, 13, 22, -10, -22, -10)
+
+[node name="PuntoDisparoIzq" type="Marker2D" parent="."]
+position = Vector2(-10.4, 8)
+
+[node name="PuntoDisparoDer" type="Marker2D" parent="."]
+position = Vector2(10.4, 8)
+
+[node name="Timer Disparo" type="Timer" parent="."]
+
+[node name="Timer Rafaga" type="Timer" parent="."]
+wait_time = 0.2
+
+[node name="Timer Siguiente Ataque" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="AreaDeteccion" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AreaDeteccion"]
+polygon = PackedVector2Array(0, 14, 24, -11, -24, -11)
+
+[connection signal="timeout" from="Timer Disparo" to="." method="_on_timer_disparo_timeout"]
+[connection signal="timeout" from="Timer Rafaga" to="." method="_on_timer_rafaga_timeout"]
+[connection signal="timeout" from="Timer Siguiente Ataque" to="." method="_on_timer_siguiente_ataque_timeout"]
+[connection signal="body_entered" from="AreaDeteccion" to="." method="_on_area_deteccion_body_entered"]

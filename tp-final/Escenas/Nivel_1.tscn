@@ -1,6 +1,41 @@
-[gd_scene load_steps=2 format=3 uid="uid://bgm14y4lrexo"]
+[gd_scene load_steps=5 format=3 uid="uid://bgm14y4lrexo"]
 
 [ext_resource type="Script" uid="uid://cjrngqu0gesb2" path="res://Scripts/Nivel_1.gd" id="1_lrvun"]
+[ext_resource type="Texture2D" uid="uid://ce5uovpqq20m4" path="res://Sprites/Fondo Galaxia/Fondo.png" id="2_w7ibh"]
+[ext_resource type="Texture2D" uid="uid://jbbxqcbwekeq" path="res://Sprites/Fondo Galaxia/Estrellas Lejanas.png" id="3_13f5t"]
+[ext_resource type="Texture2D" uid="uid://dwn52dpsqc0dn" path="res://Sprites/Fondo Galaxia/Estrellas Cercanas.png" id="4_c5k50"]
 
 [node name="Nivel1" type="Node"]
 script = ExtResource("1_lrvun")
+
+[node name="FondoParallax" type="ParallaxBackground" parent="."]
+
+[node name="EspacioLayer" type="ParallaxLayer" parent="FondoParallax"]
+unique_name_in_owner = true
+motion_mirroring = Vector2(0, 240)
+
+[node name="Fondo" type="TextureRect" parent="FondoParallax/EspacioLayer"]
+offset_right = 160.0
+offset_bottom = 240.0
+texture = ExtResource("2_w7ibh")
+stretch_mode = 1
+
+[node name="EstrellasLejanasLayer" type="ParallaxLayer" parent="FondoParallax"]
+unique_name_in_owner = true
+motion_mirroring = Vector2(0, 240)
+
+[node name="EstrellasLejanas" type="TextureRect" parent="FondoParallax/EstrellasLejanasLayer"]
+offset_right = 160.0
+offset_bottom = 240.0
+texture = ExtResource("3_13f5t")
+stretch_mode = 1
+
+[node name="EstrellasCercanasLayer" type="ParallaxLayer" parent="FondoParallax"]
+unique_name_in_owner = true
+motion_mirroring = Vector2(0, 240)
+
+[node name="EstrellasCercanas" type="TextureRect" parent="FondoParallax/EstrellasCercanasLayer"]
+offset_right = 160.0
+offset_bottom = 240.0
+texture = ExtResource("4_c5k50")
+stretch_mode = 1

@@ -88,9 +88,11 @@ func Morir(daEnergia: bool = true):
 	feedbackEnemigo.ActualizarBarra(carril)
 	queue_free()
 
+# Llama a la función para mostrar cuando se recibe el golpe.
 func HitFlash():
 	FlashLoop()
 
+# Hace que el sprite brille para demostrar que recibió daño.
 func FlashLoop():
 	$Nave.modulate = Color(2,2,2)
 	

@@ -8,6 +8,7 @@ class_name GameManager
 @onready var mensajeFinal: Label = pantallaFinal.get_node("MensajeFinal")
 
 var partidaTerminada: bool = false
+static var nivelReintentar: int = 1
 
 # Variables relacionadas al nivel.
 @export var escenaNivel2: PackedScene
@@ -19,8 +20,7 @@ var nivelActivo
 @export var distancia: float = 0.0
 
 # Variables relacionadas al boss.
-@export var escenaBoss1: PackedScene
-@export var escenaBoss2: PackedScene
+@export var escenaBoss: Array[PackedScene]
 
 # Condiciones del boss.
 var eventoBossActivo: bool = false
@@ -30,6 +30,12 @@ func _ready():
 	add_to_group("GameManager")
 	
 	nivelActivo = nodoNivelActual.get_child(0)
+	
+	if nivelReintentar == 2:
+		nodoNivelActual.get_child(0).queue_free()
+		var nuevoNivel = escenaNivel2.instantiate()
+		nodoNivelActual.add_child(nuevoNivel)
+		nivelActivo = nuevoNivel
 	
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	menuPausa.visible = false
@@ -54,10 +60,7 @@ func GenerarBoss():
 	if bossGenerado:
 		return
 	
-	var escenaBossActual = escenaBoss1
-	
-	if nivelActual == 2:
-		escenaBossActual = escenaBoss2
+	var escenaBossActual = escenaBoss[nivelActual - 1]
 	
 	var boss = escenaBossActual.instantiate()
 	
@@ -80,6 +83,9 @@ func EnPausa():
 func Derrota():
 	partidaTerminada = true
 	pantallaFinal.visible = true
+	
+	var botonReintentar: Button = pantallaFinal.get_node("BotonReintentar")
+	botonReintentar.visible = true
 	
 	var botonSigLvl: Button = pantallaFinal.get_node("BotonSigLvl")
 	botonSigLvl.visible = false
@@ -105,6 +111,9 @@ func Victoria():
 func Reintentar():
 	get_tree().paused = false
 	
+	nivelReintentar = nivelActual
+	distancia = 0
+	
 	get_tree().reload_current_scene()
 
 func SiguienteNivel():
@@ -118,6 +127,12 @@ func SiguienteNivel():
 	
 	await tween.finished
 	
+	# Eliminar los recolectables en pantalla al avanzar de nivel.
+	for corazon in get_tree().get_nodes_in_group("Corazon"):
+		corazon.queue_free()
+	for powerUp in get_tree().get_nodes_in_group("PowerUp"):
+		powerUp.queue_free()
+	
 	# Reiniciamos los valores.
 	nivelActual += 1
 	distancia = 0
@@ -125,6 +140,7 @@ func SiguienteNivel():
 	eventoBossActivo = false
 	bossGenerado = false
 	pantallaFinal.visible = false
+	partidaTerminada = false
 	
 	# Configuración de niveles.
 	nodoNivelActual.get_child(0).queue_free()
