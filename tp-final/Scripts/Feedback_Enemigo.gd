@@ -24,7 +24,6 @@ func RecibirCarriles(cantidad: int):
 		
 		self.add_child(barraInferior)
 		cantBarras.append(barraInferior)
-		print(barraInferior)
 
 func ActualizarBarra(carril):
 	await get_tree().process_frame

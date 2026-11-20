@@ -2,10 +2,11 @@ extends Node
 
 @onready var gameManager: GameManager = get_tree().get_first_node_in_group("GameManager")
 @onready var espacioLayer: ParallaxLayer = %EspacioLayer
-@onready var plantaLejanoLayer: ParallaxLayer = %PlanetaLejano
+@onready var planetaLejanoLayer: ParallaxLayer = %PlanetaLejano
 
 # Variables para las probabilidades de aparición.
 @export var probDisparadorActual: int = 0
+@export var probDrenadorActual: int = 0
 @export var probPowerUpActual: float = 0.0
 
 # Variables para controlar la generación de los asteroides.
@@ -19,7 +20,7 @@ var tiempoAreaMax: float = 10.0
 
 func _process(delta):
 	espacioLayer.motion_offset.y += 2 * delta
-	plantaLejanoLayer.motion_offset.y += 0.2 * delta
+	planetaLejanoLayer.motion_offset.y += 0.2 * delta
 
 func ConfigurarNivel():
 	# Según la distancia, ajustar la probabilidad de generar disparadores y asteroides.
@@ -30,25 +31,28 @@ func ConfigurarNivel():
 		tiempoAreaMin = 3.0
 		tiempoAreaMax = 6.0
 
-		probDisparadorActual = 50
-		probPowerUpActual = 0.5
+		probDisparadorActual = 25
+		probDrenadorActual = 0
+		probPowerUpActual = 0.8
 	elif gameManager.distancia >= 4000:
 		generarAsteroide = true
 
 		tiempoAsteroideMin = 4.0
 		tiempoAsteroideMax = 6.0
 
-		tiempoAreaMin = 3.0
-		tiempoAreaMax = 6.0
-
-		probDisparadorActual = 40
-		probPowerUpActual = 0.3
-	elif gameManager.distancia >= 2000:
-
 		tiempoAreaMin = 4.0
 		tiempoAreaMax = 8.0
 
-		probDisparadorActual = 30
-		probPowerUpActual = 0.2
+		probDisparadorActual = 20
+		probDrenadorActual = 0
+		probPowerUpActual = 0.6
+	elif gameManager.distancia >= 2000:
+		tiempoAreaMin = 4.0
+		tiempoAreaMax = 8.0
+
+		probDisparadorActual = 15
+		probDrenadorActual = 0
+		probPowerUpActual = 0.4
 	elif gameManager.distancia <= 2000:
-		probPowerUpActual = 0.0
+		probDisparadorActual = 10
+		probPowerUpActual = 0.1

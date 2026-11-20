@@ -15,7 +15,7 @@ func SpawnLoop():
 		if gameManager != null and !gameManager.eventoBossActivo:
 			SpawnearArea()
 		
-		await get_tree().create_timer(randf_range(gameManager.nivelActivo.tiempoAreaMin, gameManager.nivelActivo.tiempoAreaMax)).timeout
+		await get_tree().create_timer(randf_range(gameManager.nivelActivo.tiempoAreaMin, gameManager.nivelActivo.tiempoAreaMax), false).timeout
 
 func SpawnearArea():
 	if escenaArea == null:

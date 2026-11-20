@@ -12,6 +12,7 @@ static var nivelReintentar: int = 1
 
 # Variables relacionadas al nivel.
 @export var escenaNivel2: PackedScene
+@export var escenaNivel3: PackedScene
 @export var velNivel: float = 0.0
 @export var nivelActual: int = 0
 var nivelActivo
@@ -31,9 +32,14 @@ func _ready():
 	
 	nivelActivo = nodoNivelActual.get_child(0)
 	
-	if nivelReintentar == 2:
+	if nivelActual == 2:
 		nodoNivelActual.get_child(0).queue_free()
 		var nuevoNivel = escenaNivel2.instantiate()
+		nodoNivelActual.add_child(nuevoNivel)
+		nivelActivo = nuevoNivel
+	elif nivelActual == 3:
+		nodoNivelActual.get_child(0).queue_free()
+		var nuevoNivel = escenaNivel3.instantiate()
 		nodoNivelActual.add_child(nuevoNivel)
 		nivelActivo = nuevoNivel
 	
@@ -41,8 +47,8 @@ func _ready():
 	menuPausa.visible = false
 
 func _process(delta):
-	# Aumentar la distancia del nivel constantemente.
-	if distancia <= 10000:
+	# Aumentar la distancia del nivel constantemente, menos cuando esté en pausa.
+	if distancia <= 10000 and !get_tree().paused:
 		distancia += velNivel * delta
 	
 	nivelActivo.ConfigurarNivel()
@@ -117,6 +123,10 @@ func Reintentar():
 	get_tree().reload_current_scene()
 
 func SiguienteNivel():
+	if nivelActual == 3:
+		Victoria()
+		return
+	
 	# Configuración de la "transición" de nivel.
 	var transicion = $"../UI/TransicionNivel"
 	transicion.visible = true
@@ -132,6 +142,14 @@ func SiguienteNivel():
 		corazon.queue_free()
 	for powerUp in get_tree().get_nodes_in_group("PowerUp"):
 		powerUp.queue_free()
+		
+	# Eliminar los enemigos y asteroides en pantalla al avanzar de nivel.
+	for enemigo in get_tree().get_nodes_in_group("Enemigo"):
+		enemigo.queue_free()
+	for asteroide in get_tree().get_nodes_in_group("Asteroide"):
+		asteroide.queue_free()
+	for proyectil in get_tree().get_nodes_in_group("Proyectil Enemigo"):
+		proyectil.queue_free()
 	
 	# Reiniciamos los valores.
 	nivelActual += 1
@@ -146,17 +164,28 @@ func SiguienteNivel():
 	nodoNivelActual.get_child(0).queue_free()
 	
 	# Cambiar el nivel actual.
-	var nuevoNivel = escenaNivel2.instantiate()
-	nodoNivelActual.add_child(nuevoNivel)
-	nivelActivo = nuevoNivel
+	var nuevoNivel
+	
+	if nivelActual == 2:
+		nuevoNivel = escenaNivel2.instantiate()
+		nodoNivelActual.add_child(nuevoNivel)
+		nivelActivo = nuevoNivel
+	elif nivelActual == 3:
+		nuevoNivel = escenaNivel3.instantiate()
+		nodoNivelActual.add_child(nuevoNivel)
+		nivelActivo = nuevoNivel
 	
 	var tween2 = create_tween()
 	tween2.tween_property(transicion, "modulate:a", 0.0, 3.0)
 	
-	print("Transicion completada. Nivel actual: ", nivelActivo.name)
-	
 	var jugador: Jugador = get_tree().get_first_node_in_group("Player")
+	jugador.global_position = Vector2(88, 166)
 	jugador.set_physics_process(true)
 	jugador.set_process(true)
+	
 	jugador.vidaActual = jugador.vidaMax
-	jugador.energiaActual = jugador.energiaMax
+	jugador.energiaActual = 0
+	jugador.danioActual = jugador.danioBase
+	
+	jugador.barraVida.value = jugador.vidaActual
+	jugador.barraEnergia.value = jugador.energiaActual

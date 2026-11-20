@@ -9,13 +9,13 @@ extends Area2D
 # Variables para los enemigos.
 @export var escenaEnemigo: PackedScene
 @export var escenaEnemigoDisparador: PackedScene
+@export var escenaEnemigoDrenador: PackedScene
 @export var cantEnemigos: int = 0
+
+@export var probDrenador: int = 0
 
 # Referencia al FeedbackEnemigos.
 var feedbackEnemigo
-
-# Variables de spawn.
-@export_range(0, 100) var probDisparador: int = 0
 
 func _process(delta):
 	position.y += velocidad * delta
@@ -30,9 +30,9 @@ func _on_body_entered(body):
 func GenerarEnemigos():
 	gameManager = get_tree().get_first_node_in_group("GameManager")
 	feedbackEnemigo = get_tree().get_first_node_in_group("FeedbackEnemigo")
-
-	print("Area Spawn - carriles: ", cantCarriles)
-
+	
+	ConfigurarSpawn()
+	
 	feedbackEnemigo.RecibirCarriles(cantCarriles)
 	
 	if escenaEnemigo == null:
@@ -47,16 +47,18 @@ func GenerarEnemigos():
 	var carrilesDisponibles = []
 	for i in cantCarriles:
 		carrilesDisponibles.append(i)
-	
-	var generarDisparador = randi_range(1, 100) <= gameManager.nivelActivo.probDisparadorActual
-	var indiceDisparador = randi() % cantEnemigos
-	
+		
 	for i in cantEnemigos:
 		# Obtener enemigo de su escena.
 		var enemigo
 		
-		if generarDisparador and i == indiceDisparador:
+		var probabilidad = randi_range(1, 100)
+		print("Tirada: ", probabilidad, " | Probabilidad disparador: ", gameManager.nivelActivo.probDisparadorActual)
+		
+		if probabilidad <= gameManager.nivelActivo.probDisparadorActual:
 			enemigo = escenaEnemigoDisparador.instantiate()
+		elif probabilidad <= gameManager.nivelActivo.probDisparadorActual + probDrenador:
+			enemigo = escenaEnemigoDrenador.instantiate()
 		else:
 			enemigo = escenaEnemigo.instantiate()
 		
@@ -77,3 +79,18 @@ func GenerarEnemigos():
 		carrilesDisponibles.remove_at(indice)
 		
 		get_tree().current_scene.add_child(enemigo)
+
+func ConfigurarSpawn():
+	match gameManager.nivelActual:
+		1:
+			cantCarriles = 4
+			cantEnemigos = 3
+			probDrenador = 0
+		2:
+			cantCarriles = 5
+			cantEnemigos = 4
+			probDrenador = 0
+		3:
+			cantCarriles = 5
+			cantEnemigos = 4
+			probDrenador = 20

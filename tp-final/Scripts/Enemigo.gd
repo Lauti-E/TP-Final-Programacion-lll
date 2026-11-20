@@ -37,7 +37,6 @@ func _physics_process(_delta):
 	
 	move_and_slide()
 	
-	
 	# Obtener tamaño del enemigo.
 	var shape = $ColisionFisicas.shape
 	var ancho = shape.get_rect().size / 2
@@ -46,7 +45,7 @@ func _physics_process(_delta):
 	global_position.x = clamp(global_position.x, ancho.x, tamVentana.x - ancho.x)
 	
 	if global_position.y > tamVentana.y + 10 && jugador != null:
-		jugador.RecibirDan(danFueraVen)
+		jugador.RecibirDan(danFueraVen, true)
 
 		feedbackEnemigo.ActualizarBarra(carril)
 		queue_free()
@@ -58,6 +57,9 @@ func _on_area_deteccion_body_entered(body):
 	if body.is_in_group("Player"):
 		if body.has_method("RecibirDan"):
 			body.RecibirDan(danColision)
+		
+		if body.has_method("Aturdir"):
+			body.Aturdir(1.0)
 		
 		feedbackEnemigo.ActualizarBarra(carril)
 		queue_free()

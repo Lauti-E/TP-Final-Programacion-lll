@@ -25,6 +25,7 @@ var invulnerable: bool = false
 
 # Sistema de energía.
 @export var energiaMax: int = 0
+@export var energiaMin: int = 0
 var energiaActual: int = 0
 
 # Onda expansiva.
@@ -36,6 +37,7 @@ var energiaActual: int = 0
 var cadenciaBase: float
 
 @export var danioBase: int
+@export var incrementoDanio: int
 var danioActual: int
 
 @export var escenaProyectilOnda: PackedScene
@@ -202,9 +204,9 @@ func DispararOnda():
 	energiaActual = 0
 	barraEnergia.value = energiaActual
 	
-func RecibirDan(cantidad: int):
+func RecibirDan(cantidad: int, ignorarInvulnerabilidad: bool = false):
 	# Ingorar el daño durante la invulnerabilidad o el dash.
-	if invulnerable or estaDasheando:
+	if invulnerable and !ignorarInvulnerabilidad or estaDasheando:
 		return
 	
 	vidaActual -= cantidad
@@ -353,10 +355,17 @@ func Empujar(direccion: Vector2, fuerza: float):
 	# Aplicar un empuje según la dirección y fuerza.
 	empuje = direccion * fuerza
 
-func GanarEnergia(cantidad:int):
+func GanarEnergia(cantidad: int):
 	# Aumentar la energía sin superar el máximo.
 	energiaActual += cantidad
 	energiaActual = min(energiaActual, energiaMax)
+	
+	barraEnergia.value = energiaActual
+
+func PerderEnergia(cantidad: int):
+	# Reducir la energía sin superar el mínimo.
+	energiaActual -= cantidad
+	energiaActual = max(energiaActual, energiaMin)
 	
 	barraEnergia.value = energiaActual
 
@@ -390,13 +399,7 @@ func RecibirPowerUp(tipo, duracion):
 			# Restaurar la cadencia original.
 			cadenciaDisparo = cadenciaBase
 		Power_Up.TipoPowerUp.AumentoDanio:
-			danioActual = danioBase * 2
-			duracionPowerUp = duracion
-			tiempoRestante = duracion
-			
-			await get_tree().create_timer(duracion).timeout
-			
-			danioActual = danioBase
+			danioActual += incrementoDanio
 
 func RecuperarVida(cantidad: int):
 	# Recuperar vida sin superar la vida máxima.

@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://3y1ffqua5mfb"]
+
+[ext_resource type="Texture2D" uid="uid://ce5uovpqq20m4" path="res://Sprites/Fondo Galaxia/Fondo.png" id="1_7a14b"]
+[ext_resource type="Script" uid="uid://r7kwrnf7fd47" path="res://Scripts/Nivel_3.gd" id="1_yrmh7"]
+[ext_resource type="Texture2D" uid="uid://dp1wo6eghckkf" path="res://Sprites/Fondo Galaxia/Planeta.png" id="2_jvok1"]
+[ext_resource type="Texture2D" uid="uid://csr20odusev7t" path="res://Sprites/Fondo Galaxia/Planeta 2.png" id="3_ovxnk"]
+
+[node name="Nivel3" type="Node"]
+script = ExtResource("1_yrmh7")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="EspacioLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+unique_name_in_owner = true
+motion_mirroring = Vector2(0, 240)
+
+[node name="Fondo" type="TextureRect" parent="ParallaxBackground/EspacioLayer"]
+offset_right = 160.0
+offset_bottom = 240.0
+scale = Vector2(1, 1.005)
+texture = ExtResource("1_7a14b")
+stretch_mode = 1
+
+[node name="PlanetaLejano" type="ParallaxLayer" parent="ParallaxBackground"]
+unique_name_in_owner = true
+motion_mirroring = Vector2(0, 240)
+
+[node name="Planeta Lejano" type="TextureRect" parent="ParallaxBackground/PlanetaLejano"]
+offset_left = 110.0
+offset_top = 20.0
+offset_right = 846.0
+offset_bottom = 756.0
+rotation = -0.34906584
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("3_ovxnk")
+stretch_mode = 1
+
+[node name="PlanetaCercano" type="ParallaxLayer" parent="ParallaxBackground"]
+unique_name_in_owner = true
+motion_mirroring = Vector2(0, 240)
+
+[node name="Planeta Cercano" type="TextureRect" parent="ParallaxBackground/PlanetaCercano"]
+offset_left = -18.999992
+offset_top = 140.0
+offset_right = 296.0
+offset_bottom = 390.0
+rotation = -0.6980801
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_jvok1")
+stretch_mode = 1

@@ -24,10 +24,10 @@ scale = Vector2(0.08, 0.08)
 texture = ExtResource("1_jqk13")
 
 [node name="Area2D" type="Area2D" parent="."]
+visible = false
 scale = Vector2(1.402, 1.35)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-visible = false
 shape = SubResource("CircleShape2D_0xgun")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

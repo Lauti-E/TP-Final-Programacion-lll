@@ -1,19 +1,20 @@
-[gd_scene load_steps=5 format=3 uid="uid://criq436o12240"]
+[gd_scene load_steps=6 format=3 uid="uid://criq436o12240"]
 
 [ext_resource type="Script" uid="uid://bh2tg4uckmaoq" path="res://Scripts/Area_Spawn.gd" id="1_haeow"]
 [ext_resource type="PackedScene" uid="uid://nlkihi0umtk1" path="res://Escenas/Enemigo_Normal.tscn" id="2_xgkvp"]
 [ext_resource type="PackedScene" uid="uid://b83kxbae1g5u7" path="res://Escenas/Enemigo_Disparador.tscn" id="3_xgkvp"]
+[ext_resource type="PackedScene" uid="uid://8n56k0r37l7c" path="res://Escenas/Enemigo_Drenador.tscn" id="4_lrt6w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lxe16"]
 
 [node name="Area Spawn" type="Area2D"]
+process_mode = 1
 script = ExtResource("1_haeow")
 velocidad = 40.0
-cantCarriles = 5
 escenaEnemigo = ExtResource("2_xgkvp")
 escenaEnemigoDisparador = ExtResource("3_xgkvp")
-cantEnemigos = 3
-probDisparador = 30
+escenaEnemigoDrenador = ExtResource("4_lrt6w")
+probDrenador = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false

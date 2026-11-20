@@ -7,6 +7,7 @@ extends Node
 
 # Variables para las probabilidades de aparición.
 @export var probDisparadorActual: int = 0
+@export var probDrenadorActual: int = 0
 @export var probPowerUpActual: float = 0.0
 
 # Variables para controlar la generación de los asteroides.
@@ -33,7 +34,8 @@ func ConfigurarNivel():
 		tiempoAreaMax = 6.0
 
 		probDisparadorActual = 40
-		probPowerUpActual = 0.4
+		probDrenadorActual = 0
+		probPowerUpActual = 0.5
 	elif gameManager.distancia >= 4000:
 		generarAsteroide = true
 
@@ -44,13 +46,14 @@ func ConfigurarNivel():
 		tiempoAreaMax = 6.0
 
 		probDisparadorActual = 30
+		probDrenadorActual = 0
 		probPowerUpActual = 0.3
 	elif gameManager.distancia >= 2000:
-
 		tiempoAreaMin = 4.0
 		tiempoAreaMax = 8.0
 
 		probDisparadorActual = 20
+		probDrenadorActual = 0
 		probPowerUpActual = 0.2
 	elif gameManager.distancia <= 2000:
 		probPowerUpActual = 0.0

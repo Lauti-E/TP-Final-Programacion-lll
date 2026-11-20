@@ -9,10 +9,10 @@
 script = ExtResource("2_puifg")
 escenaExplosion = ExtResource("3_pclw5")
 velY = 10.0
-distanciaReduccionVelY = 50.0
+distanciaReduccionVelY = 80.0
 velYFinal = 5.0
-danColision = 10
-danFueraVen = 5
+danColision = 20
+danFueraVen = 10
 vidaMax = 60
 energiaOtorgada = 10
 
@@ -20,7 +20,7 @@ energiaOtorgada = 10
 scale = Vector2(0.25, 0.25)
 
 [node name="ColisionFisicas" parent="." index="1"]
-position = Vector2(0, 1)
+position = Vector2(0, 2)
 
 [node name="CollisionShape2D" parent="AreaDeteccion" index="0"]
 position = Vector2(0, 2)

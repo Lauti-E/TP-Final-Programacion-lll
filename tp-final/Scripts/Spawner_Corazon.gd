@@ -11,7 +11,7 @@ var gameManager
 func _ready():
 	gameManager = get_tree().get_first_node_in_group("GameManager")
 	while true:
-		await get_tree().create_timer(tiempoEntreIntentos).timeout
+		await get_tree().create_timer(tiempoEntreIntentos, false).timeout
 
 		IntentarGenerarCorazon()
 

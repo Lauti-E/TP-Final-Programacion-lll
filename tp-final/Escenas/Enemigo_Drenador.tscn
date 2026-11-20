@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://8n56k0r37l7c"]
+
+[ext_resource type="PackedScene" uid="uid://cw0wfw220nvyo" path="res://Escenas/Enemigo.tscn" id="1_5os71"]
+[ext_resource type="Script" uid="uid://bbbw3vu7qrewu" path="res://Scripts/Enemigo_Drenador.gd" id="2_s51t8"]
+[ext_resource type="PackedScene" uid="uid://4h0aqhu1q553" path="res://Sprites/Enemigo3.aseprite" id="3_d71u6"]
+[ext_resource type="PackedScene" uid="uid://bm8vrewbclrtv" path="res://Escenas/Animacion_Explosion.tscn" id="3_s51t8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xfd58"]
+radius = 71.0
+
+[node name="CharacterBody2D" instance=ExtResource("1_5os71")]
+script = ExtResource("2_s51t8")
+consumoEnergia = 5
+escenaExplosion = ExtResource("3_s51t8")
+velY = 10.0
+distanciaReduccionVelY = 50.0
+velYFinal = 5.0
+danColision = 40
+danFueraVen = 15
+vidaMax = 150
+energiaOtorgada = 50
+
+[node name="Nave" parent="." index="0" instance=ExtResource("3_d71u6")]
+scale = Vector2(0.25, 0.25)
+animation = &"idle"
+
+[node name="ColisionFisicas" parent="." index="1"]
+position = Vector2(0, 2.5)
+
+[node name="AreaDeteccion" parent="." index="2"]
+position = Vector2(0, 3)
+
+[node name="AreaDetectorJug" type="Area2D" parent="." index="3"]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDetectorJug" index="0"]
+visible = false
+shape = SubResource("CircleShape2D_xfd58")
+
+[node name="Tiempo Consumo" type="Timer" parent="." index="4"]
+
+[connection signal="body_entered" from="AreaDetectorJug" to="." method="_on_area_detector_jug_body_entered"]
+[connection signal="body_exited" from="AreaDetectorJug" to="." method="_on_area_detector_jug_body_exited"]
+[connection signal="timeout" from="Tiempo Consumo" to="." method="_on_tiempo_consumo_timeout"]

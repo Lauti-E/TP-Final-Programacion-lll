@@ -10,6 +10,8 @@ var direccion: Vector2 = Vector2.DOWN
 
 func _ready():
 	$Sprite2D.texture = textura
+	
+	add_to_group("Proyectil Enemigo")
 
 func _process(delta):
 	global_position += direccion * velProyectil * delta
