@@ -24,6 +24,7 @@ escenaOnda = ExtResource("2_muoba")
 escenaProyectil = ExtResource("3_5jvw8")
 cadenciaDisparo = 0.5
 danioBase = 20
+incrementoDanio = 5
 escenaProyectilOnda = ExtResource("4_fwv5a")
 escenaSombra = ExtResource("3_muoba")
 tiempoEntreSombras = 0.05

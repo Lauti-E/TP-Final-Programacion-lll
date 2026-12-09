@@ -14,7 +14,6 @@ velocidad = 40.0
 escenaEnemigo = ExtResource("2_xgkvp")
 escenaEnemigoDisparador = ExtResource("3_xgkvp")
 escenaEnemigoDrenador = ExtResource("4_lrt6w")
-probDrenador = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false

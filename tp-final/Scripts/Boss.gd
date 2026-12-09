@@ -7,6 +7,9 @@ class_name Boss
 # Referencia al jugador.
 var jugador: Node2D
 
+# Referencia al sprite del Boss.
+var sprite: AnimatedSprite2D
+
 # Llamada a la barra de vida.
 @onready var barraBoss = $"../UI/BarraBoss"
 
@@ -86,11 +89,11 @@ func HitFlash():
 	FlashLoop()
 
 func FlashLoop():
-	$Boss1.modulate = Color(2,2,2)
+	sprite.modulate = Color(2,2,2)
 	
 	await get_tree().create_timer(0.05).timeout
 	
-	$Boss1.modulate = Color(1,1,1)
+	sprite.modulate = Color(1,1,1)
 
 func _on_area_deteccion_body_entered(body):
 	if body.is_in_group("Player"):

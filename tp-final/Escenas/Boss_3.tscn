@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3 uid="uid://di30w7fsugs0m"]
+
+[ext_resource type="Script" uid="uid://djouh3fwsr3ry" path="res://Scripts/Boss_3.gd" id="1_2d3cc"]
+[ext_resource type="PackedScene" uid="uid://be0omk3474ycg" path="res://Sprites/Boss3.aseprite" id="1_f5qpy"]
+[ext_resource type="PackedScene" uid="uid://bm8vrewbclrtv" path="res://Escenas/Animacion_Explosion.tscn" id="2_abj3h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abj3h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a2n6d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2hawy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oc230"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5r6q"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_2d3cc")
+danLaser = 50
+probAtaqueMultiple = 0.5
+multiTeletransporte = 0.2
+multiCad = 0.2
+escenaExplosion = ExtResource("2_abj3h")
+vidaMax = 100
+velEntrada = 10.0
+posCombateY = 50.0
+danColision = 30
+fuerzaEmpuje = 60.0
+
+[node name="Boss3" parent="." instance=ExtResource("1_f5qpy")]
+scale = Vector2(0.4, 0.4)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+visible = false
+position = Vector2(0, 3)
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(0, 4, 1.5, 4, 1.5, 3.5, 4, 3.5, 4, 1.5, 8, 1.5, 8, -3, 5, -3, 5, -3.5, 4, -3.5, 4, -4.5, -4, -4.5, -4, -3.5, -5, -3.5, -5, -3, -8, -3, -8, 1.5, -4, 1.5, -4, 3.5, -1.5, 3.5, -1.5, 4)
+
+[node name="AreaDeteccion" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AreaDeteccion"]
+visible = false
+position = Vector2(0, 3)
+scale = Vector2(2, 2)
+polygon = PackedVector2Array(0, 4.5, 2, 4.5, 2, 4, 4.5, 4, 4.5, 2, 8.5, 2, 8.5, -3.5, 5.5, -3.5, 5.5, -4, 4.5, -4, 4.5, -5, -4.5, -5, -4.5, -4, -5.5, -4, -5.5, -3.5, -8.5, -3.5, -8.5, 2, -4.5, 2, -4.5, 4, -2, 4, -2, 4.5)
+
+[node name="Timer Teletransporte" type="Timer" parent="."]
+one_shot = true
+
+[node name="Timer Laser" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="Rayo Laser" type="Line2D" parent="."]
+position = Vector2(0, 17)
+points = PackedVector2Array(0, 0, 0, 0)
+width = 4.0
+
+[node name="Laser Izquierdo" type="Line2D" parent="."]
+position = Vector2(0, 17)
+points = PackedVector2Array(0, 0, 0, 0, 0, 0)
+width = 2.0
+
+[node name="Laser Derecho" type="Line2D" parent="."]
+position = Vector2(0, 17)
+points = PackedVector2Array(0, 0, 0, 0, 0, 0)
+width = 2.0
+
+[node name="Carga Laser" type="Polygon2D" parent="."]
+position = Vector2(0, 21)
+color = Color(1, 0.0627451, 0, 1)
+
+[node name="AreaLaser" type="Area2D" parent="."]
+visible = false
+
+[node name="ColisionLaser" type="CollisionShape2D" parent="AreaLaser"]
+shape = SubResource("RectangleShape2D_abj3h")
+
+[node name="AreaLaserIzq" type="Area2D" parent="."]
+visible = false
+
+[node name="ColisionLaserIzq" type="CollisionShape2D" parent="AreaLaserIzq"]
+shape = SubResource("RectangleShape2D_a2n6d")
+
+[node name="ColisionReboteIzq" type="CollisionShape2D" parent="AreaLaserIzq"]
+shape = SubResource("RectangleShape2D_2hawy")
+
+[node name="AreaLaserDer" type="Area2D" parent="."]
+visible = false
+
+[node name="ColisionLaserDer" type="CollisionShape2D" parent="AreaLaserDer"]
+shape = SubResource("RectangleShape2D_oc230")
+
+[node name="ColisionReboteDer" type="CollisionShape2D" parent="AreaLaserDer"]
+shape = SubResource("RectangleShape2D_y5r6q")
+
+[connection signal="body_entered" from="AreaDeteccion" to="." method="_on_area_deteccion_body_entered"]
+[connection signal="timeout" from="Timer Teletransporte" to="." method="_on_timer_teletransporte_timeout"]
+[connection signal="timeout" from="Timer Laser" to="." method="_on_timer_laser_timeout"]
+[connection signal="body_entered" from="AreaLaser" to="." method="_on_area_laser_body_entered"]
+[connection signal="body_entered" from="AreaLaserIzq" to="." method="_on_area_laser_body_entered"]
+[connection signal="body_entered" from="AreaLaserDer" to="." method="_on_area_laser_body_entered"]

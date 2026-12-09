@@ -33,7 +33,7 @@ func IntentarGenerarPowerUp():
 			
 			if gameManager.nivelActual == 1:
 				powerUp.tipo = Power_Up.TipoPowerUp.VelocidadAtaque
-			elif gameManager.nivelActual == 2:
+			elif gameManager.nivelActual == 2 or 3:
 				powerUp.tipo = randi_range(0, 1)
 			
 			powerUp.global_position = posPowerUp

@@ -28,12 +28,13 @@ func ConfigurarNivel():
 	# Según la distancia, ajustar la probabilidad de generar disparadores y asteroides.
 	if gameManager.distancia >= 6000:
 		tiempoAsteroideMin = 3.0
-		tiempoAsteroideMax = 6.0
+		tiempoAsteroideMax = 5.0
 
 		tiempoAreaMin = 4.0
-		tiempoAreaMax = 7.0
+		tiempoAreaMax = 8.0
 
 		probDisparadorActual = 15
+		probDrenadorActual = 10
 		probPowerUpActual = 0.8
 	elif gameManager.distancia >= 4000:
 		generarAsteroide = true
@@ -42,16 +43,19 @@ func ConfigurarNivel():
 		tiempoAsteroideMax = 6.0
 
 		tiempoAreaMin = 4.0
-		tiempoAreaMax = 7.0
+		tiempoAreaMax = 8.0
 
-		probDisparadorActual = 10
+		probDisparadorActual = 15
+		probDrenadorActual = 10
 		probPowerUpActual = 0.6
 	elif gameManager.distancia >= 2000:
-		tiempoAreaMin = 4.0
+		tiempoAreaMin = 5.0
 		tiempoAreaMax = 8.0
 
 		probDisparadorActual = 10
-		probPowerUpActual = 0.3
+		probDrenadorActual = 5
+		probPowerUpActual = 0.4
 	elif gameManager.distancia <= 2000:
-		probDisparadorActual = 10
-		probPowerUpActual = 0.1
+		probDisparadorActual = 5
+		probDrenadorActual = 0
+		probPowerUpActual = 0.2

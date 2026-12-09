@@ -12,8 +12,8 @@ radius = 71.0
 script = ExtResource("2_s51t8")
 consumoEnergia = 5
 escenaExplosion = ExtResource("3_s51t8")
-velY = 10.0
-distanciaReduccionVelY = 50.0
+velY = 8.0
+distanciaReduccionVelY = 80.0
 velYFinal = 5.0
 danColision = 40
 danFueraVen = 15
@@ -22,13 +22,18 @@ energiaOtorgada = 50
 
 [node name="Nave" parent="." index="0" instance=ExtResource("3_d71u6")]
 scale = Vector2(0.25, 0.25)
-animation = &"idle"
 
 [node name="ColisionFisicas" parent="." index="1"]
-position = Vector2(0, 2.5)
+visible = false
+position = Vector2(0, 2)
 
 [node name="AreaDeteccion" parent="." index="2"]
+visible = false
 position = Vector2(0, 3)
+
+[node name="CollisionShape2D" parent="AreaDeteccion" index="0"]
+visible = false
+position = Vector2(0, -1)
 
 [node name="AreaDetectorJug" type="Area2D" parent="." index="3"]
 visible = false
@@ -38,6 +43,13 @@ visible = false
 shape = SubResource("CircleShape2D_xfd58")
 
 [node name="Tiempo Consumo" type="Timer" parent="." index="4"]
+
+[node name="RayoEnergia" type="Line2D" parent="." index="5"]
+visible = false
+points = PackedVector2Array(0, 0, 0, 0)
+width = 3.0
+default_color = Color(0.05490196, 0.59607846, 1, 1)
+antialiased = true
 
 [connection signal="body_entered" from="AreaDetectorJug" to="." method="_on_area_detector_jug_body_entered"]
 [connection signal="body_exited" from="AreaDetectorJug" to="." method="_on_area_detector_jug_body_exited"]

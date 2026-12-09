@@ -31,9 +31,11 @@ visible = false
 polygon = PackedVector2Array(0, 13, 22, -10, -22, -10)
 
 [node name="PuntoDisparoIzq" type="Marker2D" parent="."]
+visible = false
 position = Vector2(-10.4, 8)
 
 [node name="PuntoDisparoDer" type="Marker2D" parent="."]
+visible = false
 position = Vector2(10.4, 8)
 
 [node name="Timer Disparo" type="Timer" parent="."]
@@ -46,6 +48,7 @@ wait_time = 2.0
 one_shot = true
 
 [node name="AreaDeteccion" type="Area2D" parent="."]
+visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AreaDeteccion"]
 visible = false

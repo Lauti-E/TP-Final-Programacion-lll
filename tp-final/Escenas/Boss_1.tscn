@@ -39,9 +39,11 @@ polygon = PackedVector2Array(0, 34.03131, 5.0178823, 25.523483, 10.035765, 10.20
 wait_time = 2.0
 
 [node name="Punto Disparo" type="Marker2D" parent="."]
+visible = false
 position = Vector2(0, 14)
 
 [node name="AreaDeteccion" type="Area2D" parent="."]
+visible = false
 position = Vector2(-22.480453, -1.6951437)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AreaDeteccion"]

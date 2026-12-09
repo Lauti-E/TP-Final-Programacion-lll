@@ -30,6 +30,8 @@ var bossGenerado: bool = false
 func _ready():
 	add_to_group("GameManager")
 	
+	AudioManager.ReproducirMusica(AudioManager.musicaNivel1)
+	
 	nivelActivo = nodoNivelActual.get_child(0)
 	
 	if nivelActual == 2:
@@ -111,6 +113,12 @@ func Victoria():
 	var botonReintentar: Button = pantallaFinal.get_node("BotonReintentar")
 	botonReintentar.visible = false
 	
+	var botonSigLvl: Button = pantallaFinal.get_node("BotonSigLvl")
+	botonSigLvl.visible = nivelActual != 3
+	
+	var botonSalir: Button = pantallaFinal.get_node("BotonSalir")
+	botonSalir.visible = nivelActual == 3
+	
 	mensajeFinal.self_modulate = Color(0, 1, 0)
 	mensajeFinal.text = "VICTORIA"
 
@@ -167,10 +175,12 @@ func SiguienteNivel():
 	var nuevoNivel
 	
 	if nivelActual == 2:
+		AudioManager.ReproducirMusica(AudioManager.musicaNivel2)
 		nuevoNivel = escenaNivel2.instantiate()
 		nodoNivelActual.add_child(nuevoNivel)
 		nivelActivo = nuevoNivel
 	elif nivelActual == 3:
+		AudioManager.ReproducirMusica(AudioManager.musicaNivel3)
 		nuevoNivel = escenaNivel3.instantiate()
 		nodoNivelActual.add_child(nuevoNivel)
 		nivelActivo = nuevoNivel
@@ -189,3 +199,9 @@ func SiguienteNivel():
 	
 	jugador.barraVida.value = jugador.vidaActual
 	jugador.barraEnergia.value = jugador.energiaActual
+
+func Salir():
+	get_tree().quit()
+
+func _on_boton_salir_pressed():
+	Salir()

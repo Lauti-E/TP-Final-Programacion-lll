@@ -390,7 +390,7 @@ func RecibirPowerUp(tipo, duracion):
 	# Aplicar el efecto según el Power-Up.
 	match tipo:
 		Power_Up.TipoPowerUp.VelocidadAtaque:
-			cadenciaDisparo *= 0.7
+			cadenciaDisparo *= 0.8
 			duracionPowerUp = duracion
 			tiempoRestante = duracion
 			

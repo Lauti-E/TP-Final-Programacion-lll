@@ -29,6 +29,7 @@ var cambio := false
 func _ready():
 	super() # Ejecuta el ready del padre.
 	$Boss1.play("idle") # Ejecuta la animación idle.
+	sprite = $Boss1 # Asignar el sprite correcto.
 	
 	# Se agregan habilidades y disparos al array.
 	ataques.append(Callable(self, "Disparar"))
@@ -144,6 +145,7 @@ func _on_timer_disparo_timeout():
 	ElegirAtaque()
 
 func _on_area_deteccion_body_entered(body):
+	# Detectar al jugador si colisiona, al colisionar, empujarlo.
 	if body.is_in_group("Player"):
 		var direccion = (body.global_position - global_position).normalized()
 		

@@ -38,7 +38,6 @@ func IntentarGenerarCorazon():
 		var corazon = escenaCorazon.instantiate()
 		corazon.global_position = posCorazon
 		get_tree().current_scene.add_child(corazon)
-		print("Generar Corazon")
 
 func DetectarEnemigo(posicion: Vector2):
 	for enemigo in get_tree().get_nodes_in_group("Enemigo"):

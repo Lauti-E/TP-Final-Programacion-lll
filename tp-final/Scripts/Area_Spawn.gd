@@ -12,8 +12,6 @@ extends Area2D
 @export var escenaEnemigoDrenador: PackedScene
 @export var cantEnemigos: int = 0
 
-@export var probDrenador: int = 0
-
 # Referencia al FeedbackEnemigos.
 var feedbackEnemigo
 
@@ -53,11 +51,10 @@ func GenerarEnemigos():
 		var enemigo
 		
 		var probabilidad = randi_range(1, 100)
-		print("Tirada: ", probabilidad, " | Probabilidad disparador: ", gameManager.nivelActivo.probDisparadorActual)
 		
 		if probabilidad <= gameManager.nivelActivo.probDisparadorActual:
 			enemigo = escenaEnemigoDisparador.instantiate()
-		elif probabilidad <= gameManager.nivelActivo.probDisparadorActual + probDrenador:
+		elif probabilidad <= gameManager.nivelActivo.probDisparadorActual + gameManager.nivelActivo.probDrenadorActual:
 			enemigo = escenaEnemigoDrenador.instantiate()
 		else:
 			enemigo = escenaEnemigo.instantiate()
@@ -85,12 +82,9 @@ func ConfigurarSpawn():
 		1:
 			cantCarriles = 4
 			cantEnemigos = 3
-			probDrenador = 0
 		2:
 			cantCarriles = 5
 			cantEnemigos = 4
-			probDrenador = 0
 		3:
 			cantCarriles = 5
 			cantEnemigos = 4
-			probDrenador = 20

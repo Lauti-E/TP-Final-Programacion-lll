@@ -44,5 +44,49 @@ text = "REANUDAR"
 layout_mode = 2
 text = "SALIR"
 
+[node name="PanelAudio" type="Panel" parent="Menu de Pausa"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 175.0
+offset_right = 130.0
+offset_bottom = 225.0
+
+[node name="LabelMusica" type="Label" parent="Menu de Pausa/PanelAudio"]
+layout_mode = 0
+offset_left = 35.0
+offset_right = 97.0
+offset_bottom = 23.0
+scale = Vector2(0.5, 0.5)
+text = "MUSICA"
+
+[node name="SliderMusica" type="HSlider" parent="Menu de Pausa/PanelAudio"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 14.0
+offset_right = 170.0
+offset_bottom = 30.0
+scale = Vector2(0.5, 0.5)
+value = 100.0
+
+[node name="LabelSonido" type="Label" parent="Menu de Pausa/PanelAudio"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 25.0
+offset_right = 99.0
+offset_bottom = 48.0
+scale = Vector2(0.5, 0.5)
+text = "SONIDO"
+
+[node name="SliderSonido" type="HSlider" parent="Menu de Pausa/PanelAudio"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 38.0
+offset_right = 170.0
+offset_bottom = 54.0
+scale = Vector2(0.5, 0.5)
+value = 100.0
+
 [connection signal="pressed" from="Menu de Pausa/Contenedor/Reanudar" to="Menu de Pausa" method="_on_reanudar_pressed"]
 [connection signal="pressed" from="Menu de Pausa/Contenedor/Salir" to="Menu de Pausa" method="_on_salir_pressed"]
+[connection signal="value_changed" from="Menu de Pausa/PanelAudio/SliderMusica" to="Menu de Pausa" method="_on_slider_musica_value_changed"]
+[connection signal="value_changed" from="Menu de Pausa/PanelAudio/SliderSonido" to="Menu de Pausa" method="_on_slider_sonido_value_changed"]

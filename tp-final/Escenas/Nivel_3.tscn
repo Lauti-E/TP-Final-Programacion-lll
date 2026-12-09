@@ -40,10 +40,10 @@ unique_name_in_owner = true
 motion_mirroring = Vector2(0, 240)
 
 [node name="Planeta Cercano" type="TextureRect" parent="ParallaxBackground/PlanetaCercano"]
-offset_left = -18.999992
-offset_top = 140.0
-offset_right = 296.0
-offset_bottom = 390.0
+offset_left = -7.9999924
+offset_top = 109.0
+offset_right = 307.0
+offset_bottom = 359.0
 rotation = -0.6980801
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_jvok1")

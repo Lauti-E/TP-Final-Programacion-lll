@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://bn5gunuqsymqu"]
+[gd_scene load_steps=21 format=3 uid="uid://bn5gunuqsymqu"]
 
 [ext_resource type="Script" uid="uid://bolwnad1tbomg" path="res://Scripts/GameManager.gd" id="1_dawtg"]
 [ext_resource type="PackedScene" uid="uid://dwk65262ev8fu" path="res://Escenas/Boss_1.tscn" id="2_rl3b6"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://u8fjywukuxg" path="res://Escenas/Nivel_2.tscn" id="3_ipq14"]
 [ext_resource type="PackedScene" uid="uid://csv6vgf1urjai" path="res://Escenas/Jugador.tscn" id="3_rl3b6"]
 [ext_resource type="PackedScene" uid="uid://cj15hyj0c48pm" path="res://Escenas/Boss_2.tscn" id="4_ib86i"]
+[ext_resource type="PackedScene" uid="uid://di30w7fsugs0m" path="res://Escenas/Boss_3.tscn" id="6_ipq14"]
 [ext_resource type="Script" uid="uid://b8g1xl67ahks2" path="res://Scripts/Spawner_Areas.gd" id="7_ib86i"]
 [ext_resource type="Script" uid="uid://cpywde15jwbpo" path="res://Scripts/Spawner_Power_Up.gd" id="8_a5oj8"]
 [ext_resource type="PackedScene" uid="uid://criq436o12240" path="res://Escenas/Area_Spawn.tscn" id="8_am5uq"]
@@ -61,9 +62,9 @@ script = ExtResource("1_dawtg")
 escenaNivel2 = ExtResource("3_ipq14")
 escenaNivel3 = ExtResource("3_am5uq")
 velNivel = 50.0
-nivelActual = 1
-distancia = 2000.0
-escenaBoss = Array[PackedScene]([ExtResource("2_rl3b6"), ExtResource("4_ib86i")])
+nivelActual = 2
+distancia = 10000.0
+escenaBoss = Array[PackedScene]([ExtResource("2_rl3b6"), ExtResource("4_ib86i"), ExtResource("6_ipq14")])
 
 [node name="NivelActual" type="Node" parent="."]
 
@@ -93,7 +94,6 @@ escenaArea = ExtResource("8_am5uq")
 position = Vector2(80, 166.00002)
 scale = Vector2(0.15, 0.15)
 vidaMax = 200
-incrementoDanio = 5
 velDash = 200.0
 
 [node name="UI" type="CanvasLayer" parent="."]
@@ -189,6 +189,15 @@ scale = Vector2(0.6, 0.6)
 text = "SIGUIENTE 
 NIVEL"
 
+[node name="BotonSalir" type="Button" parent="UI/PantallaFinal"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 105.0
+offset_right = 155.0
+offset_bottom = 165.0
+scale = Vector2(0.6, 0.6)
+text = "SALIR"
+
 [node name="TransicionNivel" type="ColorRect" parent="UI"]
 visible = false
 anchors_preset = 15
@@ -204,3 +213,4 @@ visible = false
 
 [connection signal="pressed" from="UI/PantallaFinal/BotonReintentar" to="GameManager" method="Reintentar"]
 [connection signal="pressed" from="UI/PantallaFinal/BotonSigLvl" to="GameManager" method="SiguienteNivel"]
+[connection signal="pressed" from="UI/PantallaFinal/BotonSalir" to="GameManager" method="_on_boton_salir_pressed"]
