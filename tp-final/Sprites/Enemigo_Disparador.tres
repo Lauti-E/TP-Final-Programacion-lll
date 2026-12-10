@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3 uid="uid://cr463g3p7red7"]
+
+[ext_resource type="Texture2D" uid="uid://cc81n15qgdtxd" path="res://Sprites/Enemigo2.png" id="1_5g164"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fiidu"]
+atlas = ExtResource("1_5g164")
+region = Rect2(0, 0, 100, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d23ff"]
+atlas = ExtResource("1_5g164")
+region = Rect2(0, 82, 100, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x276r"]
+atlas = ExtResource("1_5g164")
+region = Rect2(100, 0, 100, 82)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43t0o"]
+atlas = ExtResource("1_5g164")
+region = Rect2(100, 82, 100, 82)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fiidu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d23ff")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x276r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43t0o")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]

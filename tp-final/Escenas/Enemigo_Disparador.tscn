@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://cw0wfw220nvyo" path="res://Escenas/Enemigo.tscn" id="1_6mnf1"]
 [ext_resource type="Script" uid="uid://bgwfmnvwirau4" path="res://Scripts/Enemigo_Disparador.gd" id="1_yleis"]
 [ext_resource type="PackedScene" uid="uid://bm8vrewbclrtv" path="res://Escenas/Animacion_Explosion.tscn" id="2_80bvk"]
-[ext_resource type="PackedScene" uid="uid://dvnf7s1nqangh" path="res://Sprites/Enemigo2.aseprite" id="3_axeom"]
 [ext_resource type="PackedScene" uid="uid://bs1rgflygtucn" path="res://Escenas/Proyectil_Enemigo.tscn" id="3_yleis"]
+[ext_resource type="SpriteFrames" uid="uid://cr463g3p7red7" path="res://Sprites/Enemigo_Disparador.tres" id="5_skyaj"]
 
 [node name="CharacterBody2D" instance=ExtResource("1_6mnf1")]
 script = ExtResource("1_yleis")
@@ -20,8 +20,11 @@ danFueraVen = 15
 vidaMax = 100
 energiaOtorgada = 20
 
-[node name="Nave" parent="." index="0" instance=ExtResource("3_axeom")]
+[node name="Nave" type="AnimatedSprite2D" parent="." index="0"]
 scale = Vector2(0.25, 0.25)
+sprite_frames = ExtResource("5_skyaj")
+animation = &"idle"
+frame_progress = 0.5308748
 
 [node name="ColisionFisicas" parent="." index="1"]
 visible = false

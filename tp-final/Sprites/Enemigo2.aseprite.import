@@ -3,12 +3,11 @@
 importer="Aseprite AnimatedSprite2D Import"
 type="PackedScene"
 uid="uid://dvnf7s1nqangh"
-path="res://.godot/imported/Enemigo2.aseprite-189e7dcd6e2d0fe0f7d817bc84bd0337.scn"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/Enemigo2.aseprite"
-dest_files=["res://.godot/imported/Enemigo2.aseprite-189e7dcd6e2d0fe0f7d817bc84bd0337.scn"]
 
 [params]
 

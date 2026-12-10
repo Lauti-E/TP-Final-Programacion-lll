@@ -3,12 +3,11 @@
 importer="Aseprite AnimatedSprite2D Import"
 type="PackedScene"
 uid="uid://xnfcde2uakou"
-path="res://.godot/imported/Explosion.aseprite-ce39810595bade3c997add0172f3e7d1.scn"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/Explosion.aseprite"
-dest_files=["res://.godot/imported/Explosion.aseprite-ce39810595bade3c997add0172f3e7d1.scn"]
 
 [params]
 

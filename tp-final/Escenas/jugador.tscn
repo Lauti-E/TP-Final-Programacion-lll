@@ -1,11 +1,11 @@
 [gd_scene load_steps=8 format=3 uid="uid://csv6vgf1urjai"]
 
-[ext_resource type="Script" uid="uid://dfw0ecxv5gxgb" path="res://Scripts/Jugador.gd" id="1_pd7u1"]
+[ext_resource type="Script" uid="uid://dfw0ecxv5gxgb" path="res://Scripts/jugador.gd" id="1_pd7u1"]
 [ext_resource type="PackedScene" uid="uid://bw8wgjpsyegnv" path="res://Escenas/Onda_Expansiva.tscn" id="2_muoba"]
 [ext_resource type="PackedScene" uid="uid://b0bgdmqtg1w43" path="res://Escenas/Proyectil.tscn" id="3_5jvw8"]
-[ext_resource type="PackedScene" uid="uid://c0bno706jdmev" path="res://Sprites/Personaje.aseprite" id="3_8g85c"]
-[ext_resource type="PackedScene" uid="uid://cmhs3p0lxwb4x" path="res://Escenas/Sombra_Dash.tscn" id="3_muoba"]
+[ext_resource type="PackedScene" uid="uid://cmhs3p0lxwb4x" path="res://Escenas/sombra_dash.tscn" id="3_muoba"]
 [ext_resource type="PackedScene" uid="uid://dalbyia1yi2c6" path="res://Escenas/Proyectil_Onda.tscn" id="4_fwv5a"]
+[ext_resource type="SpriteFrames" uid="uid://bxxfgs8poj3rr" path="res://Sprites/jugador.tres" id="6_rldw1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pd7u1"]
 radius = 8.999999
@@ -34,11 +34,12 @@ cooldownDash = 5.0
 desaceleracionEmpuje = 300.0
 tiempoParpadeo = 0.2
 
-[node name="Personaje" parent="." instance=ExtResource("3_8g85c")]
+[node name="Personaje" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("6_rldw1")
 animation = &"idle"
-frame = 2
-frame_progress = 0.122136325
+frame = 1
+frame_progress = 0.24153581
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 visible = false

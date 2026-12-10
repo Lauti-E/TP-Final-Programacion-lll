@@ -1,8 +1,8 @@
 [gd_scene load_steps=9 format=3 uid="uid://di30w7fsugs0m"]
 
 [ext_resource type="Script" uid="uid://djouh3fwsr3ry" path="res://Scripts/Boss_3.gd" id="1_2d3cc"]
-[ext_resource type="PackedScene" uid="uid://be0omk3474ycg" path="res://Sprites/Boss3.aseprite" id="1_f5qpy"]
 [ext_resource type="PackedScene" uid="uid://bm8vrewbclrtv" path="res://Escenas/Animacion_Explosion.tscn" id="2_abj3h"]
+[ext_resource type="SpriteFrames" uid="uid://e7ppmdq5blyi" path="res://Sprites/Boss_3.tres" id="3_abj3h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_abj3h"]
 
@@ -23,14 +23,18 @@ probAtaqueMultiple = 0.5
 multiTeletransporte = 0.2
 multiCad = 0.2
 escenaExplosion = ExtResource("2_abj3h")
-vidaMax = 100
+vidaMax = 2500
 velEntrada = 10.0
 posCombateY = 50.0
 danColision = 30
 fuerzaEmpuje = 60.0
 
-[node name="Boss3" parent="." instance=ExtResource("1_f5qpy")]
+[node name="Boss3" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.4, 0.4)
+sprite_frames = ExtResource("3_abj3h")
+animation = &"idle"
+frame = 3
+frame_progress = 0.6414713
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 visible = false

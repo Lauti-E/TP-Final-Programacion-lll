@@ -3,12 +3,11 @@
 importer="Aseprite AnimatedSprite2D Import"
 type="PackedScene"
 uid="uid://c0bno706jdmev"
-path="res://.godot/imported/Personaje.aseprite-94485d93407b548ba8a7e646c60d8ba6.scn"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/Personaje.aseprite"
-dest_files=["res://.godot/imported/Personaje.aseprite-94485d93407b548ba8a7e646c60d8ba6.scn"]
 
 [params]
 

@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3 uid="uid://pk1cbrcqmwxv"]
+
+[ext_resource type="Texture2D" uid="uid://csaru7r6xy7b4" path="res://Sprites/Boss2.png" id="1_141o7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffs0u"]
+atlas = ExtResource("1_141o7")
+region = Rect2(0, 0, 110, 102)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_141o7"]
+atlas = ExtResource("1_141o7")
+region = Rect2(0, 102, 110, 99)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbomv"]
+atlas = ExtResource("1_141o7")
+region = Rect2(110, 0, 110, 102)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pi2sl"]
+atlas = ExtResource("1_141o7")
+region = Rect2(110, 102, 110, 99)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ffs0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_141o7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbomv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pi2sl")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]

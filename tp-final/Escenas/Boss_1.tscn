@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://dwk65262ev8fu"]
 
 [ext_resource type="Script" uid="uid://bkbfsbstr7c2v" path="res://Scripts/Boss_1.gd" id="1_lhpyk"]
-[ext_resource type="PackedScene" uid="uid://bqvgl7i8iuc0a" path="res://Sprites/Boss1.aseprite" id="2_lvdsw"]
 [ext_resource type="PackedScene" uid="uid://bm8vrewbclrtv" path="res://Escenas/Animacion_Explosion.tscn" id="2_q1w2f"]
 [ext_resource type="PackedScene" uid="uid://bs1rgflygtucn" path="res://Escenas/Proyectil_Enemigo.tscn" id="3_q1w2f"]
+[ext_resource type="SpriteFrames" uid="uid://ctx3hdl18socp" path="res://Sprites/Boss_1.tres" id="4_q1w2f"]
 
 [node name="CharacterBody2D" type="CharacterBody2D"]
 collision_layer = 2
@@ -25,9 +25,11 @@ posCombateY = 50.0
 danColision = 20
 fuerzaEmpuje = 60.0
 
-[node name="Boss1" parent="." instance=ExtResource("2_lvdsw")]
+[node name="Boss1" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("4_q1w2f")
 animation = &"idle"
+frame_progress = 0.9765126
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 visible = false

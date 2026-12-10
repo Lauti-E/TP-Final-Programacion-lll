@@ -3,12 +3,11 @@
 importer="Aseprite AnimatedSprite2D Import"
 type="PackedScene"
 uid="uid://be0omk3474ycg"
-path="res://.godot/imported/Boss3.aseprite-c2089d139f74820aa6ca2a161406a2e1.scn"
+valid=false
 
 [deps]
 
 source_file="res://Sprites/Boss3.aseprite"
-dest_files=["res://.godot/imported/Boss3.aseprite-c2089d139f74820aa6ca2a161406a2e1.scn"]
 
 [params]
 
