@@ -30,10 +30,10 @@ func ConfigurarNivel():
 		tiempoAsteroideMin = 3.0
 		tiempoAsteroideMax = 6.0
 
-		tiempoAreaMin = 3.0
-		tiempoAreaMax = 6.0
+		tiempoAreaMin = 4.0
+		tiempoAreaMax = 7.0
 
-		probDisparadorActual = 40
+		probDisparadorActual = 25
 		probDrenadorActual = 0
 		probPowerUpActual = 0.5
 	elif gameManager.distancia >= 4000:
@@ -45,14 +45,14 @@ func ConfigurarNivel():
 		tiempoAreaMin = 4.0
 		tiempoAreaMax = 6.0
 
-		probDisparadorActual = 30
+		probDisparadorActual = 20
 		probDrenadorActual = 0
 		probPowerUpActual = 0.3
 	elif gameManager.distancia >= 2000:
 		tiempoAreaMin = 4.0
 		tiempoAreaMax = 8.0
 
-		probDisparadorActual = 20
+		probDisparadorActual = 15
 		probDrenadorActual = 0
 		probPowerUpActual = 0.2
 	elif gameManager.distancia <= 2000:

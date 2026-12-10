@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cmngnqeb21ta"
+path="res://.godot/imported/Sonido Curacion.mp3-f5b219a2f608b0bf181040438c611220.mp3str"
+
+[deps]
+
+source_file="res://Audio/Sonido Curacion.mp3"
+dest_files=["res://.godot/imported/Sonido Curacion.mp3-f5b219a2f608b0bf181040438c611220.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

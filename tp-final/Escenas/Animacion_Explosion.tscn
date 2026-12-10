@@ -1,12 +1,14 @@
 [gd_scene load_steps=3 format=3 uid="uid://bm8vrewbclrtv"]
 
 [ext_resource type="Script" uid="uid://b35no4cp03xe1" path="res://Scripts/Animacion_Explosion.gd" id="1_l2squ"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_m4j6n"]
+[ext_resource type="SpriteFrames" uid="uid://bfn0yqm7nip5c" path="res://Sprites/Animacion_Explosion.tres" id="2_l2squ"]
 
 [node name="Animacion Explosion" type="Node2D"]
 script = ExtResource("1_l2squ")
 
 [node name="Explosion" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.1, 0.1)
-sprite_frames = SubResource("SpriteFrames_m4j6n")
+sprite_frames = ExtResource("2_l2squ")
+animation = &"Explosion"
+
+[connection signal="animation_finished" from="Explosion" to="." method="_on_explosion_animation_finished"]

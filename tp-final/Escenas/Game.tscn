@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bgm14y4lrexo" path="res://Escenas/Nivel_1.tscn" id="2_uqrhm"]
 [ext_resource type="PackedScene" uid="uid://3y1ffqua5mfb" path="res://Escenas/Nivel_3.tscn" id="3_am5uq"]
 [ext_resource type="PackedScene" uid="uid://u8fjywukuxg" path="res://Escenas/Nivel_2.tscn" id="3_ipq14"]
-[ext_resource type="PackedScene" uid="uid://csv6vgf1urjai" path="res://Escenas/Jugador.tscn" id="3_rl3b6"]
+[ext_resource type="PackedScene" uid="uid://csv6vgf1urjai" path="res://Escenas/jugador.tscn" id="3_rl3b6"]
 [ext_resource type="PackedScene" uid="uid://cj15hyj0c48pm" path="res://Escenas/Boss_2.tscn" id="4_ib86i"]
 [ext_resource type="PackedScene" uid="uid://di30w7fsugs0m" path="res://Escenas/Boss_3.tscn" id="6_ipq14"]
 [ext_resource type="Script" uid="uid://b8g1xl67ahks2" path="res://Scripts/Spawner_Areas.gd" id="7_ib86i"]
@@ -62,7 +62,7 @@ script = ExtResource("1_dawtg")
 escenaNivel2 = ExtResource("3_ipq14")
 escenaNivel3 = ExtResource("3_am5uq")
 velNivel = 50.0
-nivelActual = 2
+nivelActual = 1
 distancia = 10000.0
 escenaBoss = Array[PackedScene]([ExtResource("2_rl3b6"), ExtResource("4_ib86i"), ExtResource("6_ipq14")])
 

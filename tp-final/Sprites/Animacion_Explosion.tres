@@ -1,0 +1,79 @@
+[gd_resource type="SpriteFrames" load_steps=11 format=3 uid="uid://bfn0yqm7nip5c"]
+
+[ext_resource type="Texture2D" uid="uid://cfys6x37l61rp" path="res://Sprites/Explosion.png" id="1_iva5k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a43fc"]
+atlas = ExtResource("1_iva5k")
+region = Rect2(701, 228, 221, 222)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gs6i"]
+atlas = ExtResource("1_iva5k")
+region = Rect2(704, 0, 227, 228)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukq37"]
+atlas = ExtResource("1_iva5k")
+region = Rect2(236, 0, 233, 238)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdq1c"]
+atlas = ExtResource("1_iva5k")
+region = Rect2(0, 0, 237, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwjpa"]
+atlas = ExtResource("1_iva5k")
+region = Rect2(469, 225, 232, 218)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kpqj"]
+atlas = ExtResource("1_iva5k")
+region = Rect2(470, 0, 235, 225)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bv7l1"]
+atlas = ExtResource("1_iva5k")
+region = Rect2(0, 429, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_at4tv"]
+atlas = ExtResource("1_iva5k")
+region = Rect2(0, 245, 184, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2abab"]
+atlas = ExtResource("1_iva5k")
+region = Rect2(236, 238, 209, 208)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a43fc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gs6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ukq37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdq1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dwjpa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kpqj")
+}],
+"loop": true,
+"name": &"Explosion",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bv7l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_at4tv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2abab")
+}],
+"loop": true,
+"name": &"Flash",
+"speed": 6.0
+}]
