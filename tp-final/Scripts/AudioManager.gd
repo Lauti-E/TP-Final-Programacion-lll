@@ -36,11 +36,7 @@ func _ready():
 	reproductorMusica.finished.connect(RepertirMusica)
 
 func ReproducirMusica(pista: AudioStream):
-	# Evitar reiniciar la música si ya se está reproduciendo.
-	if reproductorMusica.stream == pista and reproductorMusica.playing:
-		return
-	
-	# Asignar la nueva pista y reproducirla.
+	reproductorMusica.stop()
 	reproductorMusica.stream = pista
 	reproductorMusica.play()
 

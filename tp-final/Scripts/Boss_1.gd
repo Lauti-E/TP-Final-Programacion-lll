@@ -63,10 +63,12 @@ func _physics_process(_delta):
 			if abs(global_position.x - centro) > 40:
 				cambio = false
 
+# Iniciar el temporizador de disparo.
 func InicioCombate():
 	$"Timer Disparo".start()
 
 func RecibirDanio(cantidad: int, daEnergia: bool = false):
+	# Evitar recibir daño mientras el jefde está entrando.
 	if entrando:
 		return
 
@@ -74,15 +76,18 @@ func RecibirDanio(cantidad: int, daEnergia: bool = false):
 	barraBoss.value = vidaActual
 
 	HitFlash()
-
+	
+	# Activar la segunda fase al llegar a la mitad de vida.
 	if vidaActual <= (vidaMax / 2.0) and !fase2:
 		Fase2()
-
+	
+	# Comprobar si el jefe murió.
 	if vidaActual <= 0:
 		barraBoss.visible = false
 		Morir(daEnergia)
 
 func Morir(_daEnergia: bool = false):
+	# Mostrar la animación de explosión.
 	if escenaExplosion != null:
 		var explosion = escenaExplosion.instantiate()
 
@@ -90,9 +95,11 @@ func Morir(_daEnergia: bool = false):
 
 		get_tree().current_scene.add_child(explosion)
 	
+	# Notificar al GameManager que el jefe fue derrotado.
 	var gameManager: GameManager = get_tree().get_first_node_in_group("GameManager")
 	gameManager.Victoria()
 	
+	# Eliminar al jefe.
 	queue_free()
 
 # Llama a la función para mostrar cuando se recibe el golpe.
@@ -154,8 +161,12 @@ func _on_area_deteccion_body_entered(body):
 
 func Fase2():
 	fase2 = true
-
+	
+	# Aumentar la velocidad de movimiento lateral.
 	velLateral *= multiVel
+	
+	# Aumentar la velocidad de los proyectiles.
 	velocidadProyectil *= multiProy
-
+	
+	# Reduce el tiempo entre disparos.
 	$"Timer Disparo".wait_time *= multiCad

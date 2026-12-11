@@ -31,7 +31,7 @@ func ConfigurarNivel():
 		tiempoAsteroideMax = 5.0
 
 		tiempoAreaMin = 4.0
-		tiempoAreaMax = 8.0
+		tiempoAreaMax = 7.0
 
 		probDisparadorActual = 15
 		probDrenadorActual = 10
@@ -39,8 +39,8 @@ func ConfigurarNivel():
 	elif gameManager.distancia >= 4000:
 		generarAsteroide = true
 
-		tiempoAsteroideMin = 4.0
-		tiempoAsteroideMax = 6.0
+		tiempoAsteroideMin = 5.0
+		tiempoAsteroideMax = 7.0
 
 		tiempoAreaMin = 4.0
 		tiempoAreaMax = 8.0

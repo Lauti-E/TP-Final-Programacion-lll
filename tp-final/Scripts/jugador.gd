@@ -210,7 +210,6 @@ func RecibirDan(cantidad: int, ignorarInvulnerabilidad: bool = false):
 		return
 	
 	vidaActual -= cantidad
-	print("Vida: ", vidaActual)
 	barraVida.value = vidaActual
 	
 	# Activar invulneravilidad y el feedback visual de daño.

@@ -1,20 +1,27 @@
 extends Node2D
 
+# Referencia al GameManager.
 @onready var gameManager: GameManager = get_tree().get_first_node_in_group("GameManager")
 
+# Escena del área.
 @export var escenaArea: PackedScene
 
 func _ready():
+	# Obtener la referencia al GameManager.
 	gameManager = get_tree().get_first_node_in_group("GameManager")
-
+	
+	# Iniciar el ciclo de generación.
 	SpawnLoop()
 
 func SpawnLoop():
+	# Mantener la generación de áreas siempre.
 	while true:
-
+	
+		# Generar un área si el GameManager existe y el jefe no está activo.
 		if gameManager != null and !gameManager.eventoBossActivo:
 			SpawnearArea()
 		
+		# Esperar un tiempo aleatorio según la configuración del nivel.
 		await get_tree().create_timer(randf_range(gameManager.nivelActivo.tiempoAreaMin, gameManager.nivelActivo.tiempoAreaMax), false).timeout
 
 func SpawnearArea():
